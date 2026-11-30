@@ -1,0 +1,5 @@
+vendor,sku,description,contract_pack_price,pack_quantity,unit_quantity,unit,effective_from,effective_to
+SAMPLE Broadline,MOZZ-6-5,Mozzarella whole milk 6/5lb,89.70,6,5,lb,2026-01-01,
+SAMPLE Broadline,CHKN-BRST-40,Chicken breast boneless 40lb,118.00,1,40,lb,2026-01-01,
+SAMPLE Broadline,OIL-FRY-35,"Fryer oil, canola 35lb",41.25,1,35,lb,2026-01-01,
+SAMPLE Produce,AVO-48,Avocados Hass 48ct,52.00,1,48,ea,2026-01-01,

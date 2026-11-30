@@ -2,6 +2,7 @@ import type { VendorVerificationReceipt } from '../../shared/contracts/vendors';
 import { ReconciliationInputSchema, ReconciliationRecordSchema, type ReconciliationInput, type ReconciliationRecord } from '../../shared/contracts/reconciliation';
 import { FindingSchema, type Finding } from '../../shared/contracts/findings';
 import { sha256 } from '../vendors/verifyVendor';
+import { computeUnitPriceVariance } from '../engine/unitPriceVariance';
 
 export interface ReconciliationResult {
   record: ReconciliationRecord;
@@ -38,12 +39,9 @@ export function reconcileVendorLine(inputValue: ReconciliationInput, receipt: Ve
   if (!receipt.sourceRecordIds.includes(input.vendorSourceRecordId)) return fail('SOURCE_RECORD_NOT_IN_RECEIPT');
   if (input.beverage && input.beverage.distributorId !== input.vendorId) return fail('BEVERAGE_DISTRIBUTOR_MISMATCH');
 
-  const totalUnits = input.packQuantity * input.unitQuantity;
-  if (!Number.isFinite(totalUnits) || totalUnits <= 0) return fail('INCOMPATIBLE_UNIT_BASIS');
-
-  const normalizedAccountUnitPrice = input.accountPrice / totalUnits;
-  const normalizedPaidUnitPrice = input.paidPrice / totalUnits;
-  const variance = normalizedPaidUnitPrice - normalizedAccountUnitPrice;
+  const unitPrices = computeUnitPriceVariance(input);
+  if (!unitPrices) return fail('INCOMPATIBLE_UNIT_BASIS');
+  const { normalizedAccountUnitPrice, normalizedPaidUnitPrice, variance } = unitPrices;
   const findingId = `finding-${sha256({ vendorId: input.vendorId, transactionId: input.transactionId, lineItemId: input.lineItemId, calculationVersion: input.calculationVersion }).slice(0, 20)}`;
   const now = new Date().toISOString();
 

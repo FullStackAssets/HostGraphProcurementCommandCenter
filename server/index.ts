@@ -2,7 +2,10 @@ import { createServer } from 'node:http';
 import { createApp } from './app';
 
 async function startServer() {
-  const app = createApp({ upstreamApiBaseUrl: process.env.HOSTGRAPH_UPSTREAM_API });
+  const app = createApp({
+    upstreamApiBaseUrl: process.env.HOSTGRAPH_UPSTREAM_API,
+    localEngineDataDir: process.env.HOSTGRAPH_LOCAL_ENGINE_DIR,
+  });
   const server = createServer(app);
   const port = Number(process.env.PORT ?? 3000);
 

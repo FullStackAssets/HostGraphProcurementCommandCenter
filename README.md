@@ -51,6 +51,10 @@ pnpm dev
 
 The Vite dev server runs on **`http://localhost:5173`** and proxies any `/api` request to `http://localhost:3000`.
 
+## Local margin engine
+
+Set `HOSTGRAPH_LOCAL_ENGINE_DIR` (and leave `HOSTGRAPH_UPSTREAM_API` unset) to compare uploaded invoice CSVs with an uploaded contract price list and serve real margin-gap findings. See `docs/LOCAL_MARGIN_ENGINE.md`.
+
 ## Running standalone with mock data
 
 If the backend is not running, start the frontend normally:
