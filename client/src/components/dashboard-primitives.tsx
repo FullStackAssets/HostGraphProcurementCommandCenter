@@ -158,7 +158,7 @@ export function PageStateBanner({ usingFallback, error }: { usingFallback?: bool
       <div className="flex items-start gap-3 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100">
         <Info className="mt-0.5 size-4 shrink-0" />
         <div>
-          <p className="font-medium">Synthetic demo data</p>
+          <p className="font-medium">Sample data — Synthetic demo data</p>
           <p className="mt-1 text-cyan-100/80">HostGraph is intentionally running repository fixtures. No live account data is represented.</p>
         </div>
       </div>

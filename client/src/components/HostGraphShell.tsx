@@ -14,6 +14,7 @@ import {
   Network,
   PackageSearch,
   ReceiptText,
+  Rocket,
   Settings,
   Store,
   type LucideIcon,
@@ -38,6 +39,7 @@ const navItems: NavigationItem[] = [
   { label: 'Supplier Opportunities', to: '/supplier-opportunities', icon: BadgeDollarSign },
   { label: 'Products', to: '/shrinkage', icon: Boxes },
   { label: 'Alerts', to: '/alerts', icon: BellRing },
+  { label: 'Start a pilot', to: '/pilot', icon: Rocket },
 ];
 
 const utilityItems: NavigationItem[] = [
@@ -103,7 +105,7 @@ export function HostGraphShell() {
     prefetchCommonRoutes(['/margin-gap', '/invoices', '/alerts']);
   }, []);
 
-  const modeLabel = configuredHostGraphMode === 'LIVE' ? 'Live data mode' : 'Demo data mode';
+  const modeLabel = configuredHostGraphMode === 'LIVE' ? 'Live data mode' : 'Sample data (Demo data mode)';
 
   return (
     <div className="min-h-screen bg-[#060817] text-slate-100">

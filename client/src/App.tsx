@@ -20,6 +20,7 @@ const VendorsPage = lazy(routeModules['/vendors']);
 const SupplierOpportunitiesPage = lazy(routeModules['/supplier-opportunities']);
 const ShrinkagePage = lazy(routeModules['/shrinkage']);
 const AlertsPage = lazy(routeModules['/alerts']);
+const PilotPage = lazy(routeModules['/pilot']);
 
 function RouteLoader() {
   return (
@@ -47,6 +48,7 @@ function AppRouter() {
             <Route path="/supplier-opportunities" element={<SupplierOpportunitiesPage />} />
             <Route path="/shrinkage" element={<ShrinkagePage />} />
             <Route path="/alerts" element={<AlertsPage />} />
+            <Route path="/pilot" element={<PilotPage />} />
             <Route path="/home" element={<Navigate to="/" replace />} />
           </Route>
           <Route path="*" element={<NotFound />} />
