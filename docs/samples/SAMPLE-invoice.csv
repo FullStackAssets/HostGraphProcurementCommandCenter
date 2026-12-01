@@ -1,0 +1,6 @@
+vendor,invoice_number,invoice_date,location,category,sku,description,pack_quantity,unit_quantity,unit,packs,paid_pack_price
+SAMPLE Broadline,S-1001,2026-11-03,Sample Kitchen,Dairy,MOZZ-6-5,Mozzarella whole milk 6/5lb,6,5,lb,4,96.30
+SAMPLE Broadline,S-1001,2026-11-03,Sample Kitchen,Protein,CHKN-BRST-40,Chicken breast boneless 40lb,1,40,lb,6,118.00
+SAMPLE Broadline,S-1001,2026-11-03,Sample Kitchen,Dry goods,OIL-FRY-35,"Fryer oil, canola 35lb",1,35,lb,3,44.10
+SAMPLE Produce,P-552,2026-11-05,Sample Kitchen,Produce,AVO-48,Avocados Hass 48ct,1,48,ea,5,57.60
+SAMPLE Produce,P-552,2026-11-05,Sample Kitchen,Produce,LIME-200,Limes 200ct,1,200,ea,1,41.00

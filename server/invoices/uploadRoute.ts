@@ -18,7 +18,7 @@ function parseBoundary(contentType: string) {
   return (match?.[1] ?? match?.[2] ?? '').trim();
 }
 
-function parseSingleFilePart(body: Buffer, contentType: string): MultipartFilePart {
+export function parseSingleFilePart(body: Buffer, contentType: string): MultipartFilePart {
   const boundary = parseBoundary(contentType);
   if (!boundary || boundary.length > 200) {
     throw new InvoiceUploadValidationError('MALFORMED_CONTENT', 'Multipart upload boundary is missing or invalid.');

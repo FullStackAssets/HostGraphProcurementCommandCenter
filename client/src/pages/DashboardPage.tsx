@@ -75,7 +75,7 @@ export default function DashboardPage() {
   const products = data.leakingIngredients.slice(0, 4);
   const spendByCategory = usingFallback ? demoCategoryCostExposure() : [];
   const maxDriverValue = Math.max(...data.marginBridge.map((driver) => Math.abs(driver.value)), 1);
-  const sourceLabel = usingFallback ? 'Synthetic demo data' : error ? 'Last verified live data' : 'Validated live data';
+  const sourceLabel = usingFallback ? 'Sample data — Synthetic demo data' : error ? 'Last verified live data' : 'Validated live data';
 
   return (
     <div className="mx-auto max-w-[1480px] space-y-6">

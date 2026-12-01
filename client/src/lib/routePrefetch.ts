@@ -11,6 +11,7 @@ export const routeModules = {
   '/supplier-opportunities': () => import('@/pages/SupplierOpportunitiesPage'),
   '/shrinkage': () => import('@/pages/ShrinkagePage'),
   '/alerts': () => import('@/pages/AlertsPage'),
+  '/pilot': () => import('@/pages/Pilot'),
 } as const;
 
 export type PrefetchableRoute = keyof typeof routeModules;

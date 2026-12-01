@@ -51,6 +51,10 @@ pnpm dev
 
 The Vite dev server runs on **`http://localhost:5173`** and proxies any `/api` request to `http://localhost:3000`.
 
+## Local margin engine
+
+Set `HOSTGRAPH_LOCAL_ENGINE_DIR` (and leave `HOSTGRAPH_UPSTREAM_API` unset) to compare uploaded invoice CSVs with an uploaded contract price list and serve real margin-gap findings. See `docs/LOCAL_MARGIN_ENGINE.md`.
+
 ## Running standalone with mock data
 
 If the backend is not running, start the frontend normally:
@@ -61,6 +65,12 @@ pnpm dev
 ```
 
 The app will attempt to call the API first. If those requests fail, each page automatically falls back to the built-in Boston restaurant-group mock data, including the demo “gotcha” stories around Sysco overbilling, chicken yield variance, and mozzarella price gouging.
+
+## Paid pilot
+
+The `/pilot` route (`client/src/pages/Pilot.tsx`, linked as "Start a pilot" in the left rail) describes the paid HostGraph Margin Leak Monitor offer: written scope agreed before payment, setup using the buyer's own invoices, then monthly monitoring. It links to two Stripe payment links (Setup, $299 one-time then $199/month; Monthly monitoring, $199/month) that open in a new tab, and a `mailto:` link for questions.
+
+The Stripe payment links are the only commerce integration. There is no backend change, no API keys or secrets in the repository, and no Stripe configuration in this codebase. The page states that the rest of the dashboard runs on sample (mock) data until the buyer's invoices are loaded, and the dashboard labels mock data as "Sample data".
 
 ## Technology Stack
 

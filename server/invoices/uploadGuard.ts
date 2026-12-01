@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { parseCsv } from '../engine/csv';
 
 export const MAX_INVOICE_FILE_BYTES = 20 * 1024 * 1024;
 
@@ -88,8 +89,15 @@ function validateCsv(buffer: Buffer) {
     throw new InvoiceUploadValidationError('MALFORMED_CONTENT', 'CSV invoice must contain a delimited header row.');
   }
 
-  const expectedColumns = lines[0].split(delimiter).length;
-  if (expectedColumns < 2 || lines.some((line) => line.split(delimiter).length !== expectedColumns)) {
+  // Quote-aware column count: vendor exports routinely quote fields that contain the delimiter.
+  let rows: string[][];
+  try {
+    rows = parseCsv(trimmed, delimiter);
+  } catch {
+    throw new InvoiceUploadValidationError('MALFORMED_CONTENT', 'CSV invoice has an unterminated or misplaced quote.');
+  }
+  const expectedColumns = rows[0]?.length ?? 0;
+  if (expectedColumns < 2 || rows.some((row) => row.length !== expectedColumns)) {
     throw new InvoiceUploadValidationError('MALFORMED_CONTENT', 'CSV invoice has inconsistent column structure.');
   }
 }

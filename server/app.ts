@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import { createApiReadProxy } from './api/proxy';
 import { createInvoiceUploadHandler } from './invoices/uploadRoute';
+import { createLocalEngineRouter } from './engine/routes';
 
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -18,6 +19,8 @@ const CONTENT_SECURITY_POLICY = [
 export interface CreateAppOptions {
   staticPath?: string;
   upstreamApiBaseUrl?: string;
+  /** Directory for the single-tenant local margin engine. Ignored when an upstream API is configured. */
+  localEngineDataDir?: string;
 }
 
 function setSecurityHeaders(_req: express.Request, res: express.Response, next: express.NextFunction) {
@@ -40,6 +43,10 @@ export function createApp(options: CreateAppOptions = {}) {
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({ status: 'ok' });
   });
+
+  if (options.localEngineDataDir && !options.upstreamApiBaseUrl) {
+    app.use(createLocalEngineRouter(options.localEngineDataDir));
+  }
 
   app.post(
     '/api/v1/invoices/upload',
